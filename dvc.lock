@@ -61,3 +61,32 @@ stages:
       hash: md5
       md5: e4bc6517691c77ae072ab104245342aa
       size: 378
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/splits
+      hash: md5
+      md5: cf87024759c5bece0a3f3b7f4ff79c09.dir
+      size: 28079
+      nfiles: 3
+    - path: models/candidate.joblib
+      hash: md5
+      md5: 64fd773c0404382dd08098471333eacb
+      size: 3601
+    - path: registry/candidate.json
+      hash: md5
+      md5: b9baff45cbc7ec2dfaff19115d93fc29
+      size: 836
+    - path: src/evaluate.py
+      hash: md5
+      md5: 9da5f6ecb8cfd60186f49c08aa8ed37e
+      size: 2652
+    - path: src/pipeline_utils.py
+      hash: md5
+      md5: 9fa68a4d3cf5235ef97bfcf4b50f7a32
+      size: 1164
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 8fba0b06621b8a82960d92e3d4a714ea
+      size: 653
