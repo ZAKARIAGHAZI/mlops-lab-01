@@ -5,6 +5,7 @@ stages:
     - src/generate_data.py
     outs:
     - data/raw.csv
+
   prepare:
     cmd: python src/prepare_data.py
     deps:
@@ -12,6 +13,7 @@ stages:
     - src/prepare_data.py
     outs:
     - data/processed.csv
+
   train:
     cmd: python src/train.py
     deps:
@@ -23,3 +25,14 @@ stages:
     - models/candidate.joblib
     - registry/candidate.json
     - registry/train_stats.json
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - src/evaluate.py
+    - src/pipeline_utils.py
+    - models/candidate.joblib
+    - registry/candidate.json
+    - data/splits
+    metrics:
+    - reports/metrics.json
